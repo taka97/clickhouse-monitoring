@@ -24,7 +24,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from '@/components/ui/chart'
-import { binding, cn } from '@/lib/utils'
+import { binding, chartTickFormatters, cn, formatChartTick } from '@/lib/utils'
 import type { BarChartProps } from '@/types/charts'
 
 export function BarChart({
@@ -50,8 +50,13 @@ export function BarChart({
   yAxisLabel,
   className,
 }: BarChartProps & {
-  yAxisTickFormatter?: (value: string | number) => string
+  yAxisTickFormatter?: ((value: string | number) => string) | 'bytes' | 'percentage' | 'count' | 'duration' | 'default'
 }) {
+  // Resolve formatter if string identifier is provided
+  const resolvedYAxisFormatter = typeof yAxisTickFormatter === 'string'
+    ? chartTickFormatters[yAxisTickFormatter]
+    : yAxisTickFormatter
+  const defaultTickFormatter = formatChartTick
   const chartConfig = categories.reduce(
     (acc, category, index) => {
       acc[category] = {
@@ -145,7 +150,7 @@ export function BarChart({
                 type="category"
                 tickLine={false}
                 axisLine={false}
-                tickFormatter={tickFormatter || yAxisTickFormatter}
+                tickFormatter={tickFormatter || resolvedYAxisFormatter}
                 label={
                   yAxisLabel
                     ? { value: yAxisLabel, angle: -90, position: 'insideLeft' }
@@ -162,7 +167,7 @@ export function BarChart({
                 tickLine={false}
                 tickMargin={10}
                 axisLine={true}
-                tickFormatter={tickFormatter}
+                tickFormatter={tickFormatter ?? defaultTickFormatter}
                 label={
                   xAxisLabel
                     ? {
@@ -179,7 +184,7 @@ export function BarChart({
                 tickLine={false}
                 axisLine={false}
                 tickMargin={8}
-                tickFormatter={yAxisTickFormatter}
+                tickFormatter={resolvedYAxisFormatter}
                 label={
                   yAxisLabel
                     ? { value: yAxisLabel, angle: -90, position: 'insideLeft' }
@@ -328,15 +333,10 @@ function renderChartTooltip({
             labelFormatter={
               xAxisDataKey
                 ? (_label, payload) => {
-                    return (
-                      <div>
-                        {
-                          payload[0].payload[
-                            xAxisDataKey as keyof typeof payload
-                          ]
-                        }
-                      </div>
-                    )
+                    const raw = payload?.[0]?.payload?.[
+                      xAxisDataKey as keyof typeof payload
+                    ]
+                    return <div>{formatChartTick(raw)}</div>
                   }
                 : undefined
             }

@@ -7,7 +7,8 @@ ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 RUN corepack enable
 
-COPY . /app
+COPY package.json /app/package.json
+COPY pnpm-lock.yaml /app/pnpm-lock.yaml
 WORKDIR /app
 
 # Install dependencies only when needed
@@ -30,6 +31,8 @@ RUN pnpm install --frozen-lockfile \
 # Production image, copy all the files and run next
 FROM base AS runner
 ENV NODE_ENV=production
+
+COPY . /app
 
 RUN addgroup --system --gid 1001 app && adduser --system --uid 1001 app
 

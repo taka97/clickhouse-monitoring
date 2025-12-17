@@ -9,7 +9,7 @@ export const mergePerformanceConfig: QueryConfig = {
   sql: `
       SELECT
           event_date,
-          merge_reason,
+          CAST(merge_reason AS Enum8('NotAMerge' = 1, 'RegularMerge' = 2, 'TTLDeleteMerge' = 3, 'TTLRecompressMerge' = 4)) AS merge_reason,
 
           -- Merge Count
           count() AS count,
@@ -28,7 +28,7 @@ export const mergePerformanceConfig: QueryConfig = {
           bar(sum_read_rows, 0, max(sum_read_rows) OVER (), 30) AS bar_sum_read_rows
       FROM merge(system, '^part_log')
       WHERE (event_type = 'MergeParts')
-        AND (merge_reason = 'RegularMerge')
+        AND CAST(merge_reason AS Enum8('NotAMerge' = 1, 'RegularMerge' = 2, 'TTLDeleteMerge' = 3, 'TTLRecompressMerge' = 4)) = 'RegularMerge'
       GROUP BY 1, 2
       ORDER BY 1, 2 ASC
     `,

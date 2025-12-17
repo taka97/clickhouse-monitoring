@@ -80,7 +80,7 @@ export function CodeDialogFormat({
         </div>
       </DialogTrigger>
       <DialogContent
-        className={cn('max-w-fit', options?.dialog_classname)}
+        className={cn('max-w-[90vw] min-w-0', options?.dialog_classname)}
         aria-describedby={options?.dialog_description}
       >
         <DialogHeader>
@@ -88,16 +88,14 @@ export function CodeDialogFormat({
           <DialogDescription>{options?.dialog_description}</DialogDescription>
         </DialogHeader>
 
-        <div>
-          <code className="text-sm text-wrap whitespace-pre-wrap text-stone-500">
-            {typeof content === 'string' ? (
-              <pre className="text-wrap whitespace-pre-wrap">
-                {dedent(content)}
-              </pre>
-            ) : (
-              content
-            )}
-          </code>
+        <div className="max-h-[70vh] max-w-full overflow-auto">
+          {typeof content === 'string' ? (
+            <pre className="text-sm whitespace-pre min-w-max text-stone-500">
+              {dedent(content)}
+            </pre>
+          ) : (
+            content
+          )}
         </div>
       </DialogContent>
     </Dialog>

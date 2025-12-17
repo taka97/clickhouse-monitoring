@@ -8,7 +8,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from '@/components/ui/chart'
-import { cn } from '@/lib/utils'
+import { chartTickFormatters, cn, formatChartTick } from '@/lib/utils'
 import type { AreaChartProps } from '@/types/charts'
 import {
   Area,
@@ -47,8 +47,13 @@ export function AreaChart({
   chartConfig: customChartConfig,
   className,
 }: AreaChartProps & {
-  yAxisTickFormatter?: (value: string | number) => string
+  yAxisTickFormatter?: ((value: string | number) => string) | 'bytes' | 'percentage' | 'count' | 'duration' | 'default'
 }) {
+  // Resolve formatter if string identifier is provided
+  const resolvedYAxisFormatter = typeof yAxisTickFormatter === 'string'
+    ? chartTickFormatters[yAxisTickFormatter]
+    : yAxisTickFormatter
+  const defaultTickFormatter = formatChartTick
   const config = categories.reduce(
     (acc, category, index) => {
       acc[category] = {
@@ -90,7 +95,7 @@ export function AreaChart({
             tickLine={false}
             axisLine={false}
             tickMargin={8}
-            tickFormatter={tickFormatter}
+            tickFormatter={tickFormatter ?? defaultTickFormatter}
             domain={['auto', 'auto']}
             interval={'equidistantPreserveStart'}
             label={
@@ -105,7 +110,7 @@ export function AreaChart({
             tickLine={false}
             axisLine={false}
             tickMargin={8}
-            tickFormatter={yAxisTickFormatter}
+            tickFormatter={resolvedYAxisFormatter}
             label={
               yAxisLabel
                 ? { value: yAxisLabel, angle: -90, position: 'insideLeft' }

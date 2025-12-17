@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
+import dayjs from './dayjs'
 
 import { replaceTemplateVariables } from './template-utils'
 
@@ -138,4 +139,17 @@ export const chartTickFormatters = {
     value === null || value === undefined ? '-' : formatDuration(Number(value)),
   default: (value: string | number | null | undefined) =>
     value === null || value === undefined ? '-' : value.toString(),
+}
+
+/**
+ * Format chart tick values, parsing UTC timestamps and converting to local timezone.
+ */
+export function formatChartTick(value: any): string {
+  try {
+    if (!value) return ''
+    const parsed = dayjs.utc(String(value)).local()
+    return parsed.isValid() ? parsed.format('YYYY-MM-DD HH:mm:ss') : String(value)
+  } catch (_e) {
+    return String(value)
+  }
 }

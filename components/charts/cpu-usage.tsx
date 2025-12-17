@@ -3,7 +3,6 @@ import { AreaChart } from '@/components/generic-charts/area'
 import { ChartCard } from '@/components/generic-charts/chart-card'
 import { fetchData } from '@/lib/clickhouse'
 import { applyInterval } from '@/lib/clickhouse-query'
-import { chartTickFormatters } from '@/lib/utils'
 
 export async function ChartCPUUsage({
   title,
@@ -42,7 +41,7 @@ export async function ChartCPUUsage({
         className={chartClassName}
         xAxisLabel="Time"
         yAxisLabel="CPU Usage (seconds)"
-        yAxisTickFormatter={chartTickFormatters.duration}
+        yAxisTickFormatter="duration"
       />
     </ChartCard>
   )

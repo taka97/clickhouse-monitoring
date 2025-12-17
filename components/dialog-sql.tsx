@@ -37,7 +37,11 @@ export function DialogSQL({
       }
       title={title}
       description={description}
-      content={<pre className="text-sm text-wrap">{dedent(sql)}</pre>}
+      content={
+        <div className="max-w-full max-h-[60vh] overflow-auto">
+          <pre className="text-sm whitespace-pre min-w-max">{dedent(sql)}</pre>
+        </div>
+      }
       {...props}
     />
   )

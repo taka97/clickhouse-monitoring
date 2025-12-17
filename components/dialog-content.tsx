@@ -38,12 +38,12 @@ export function DialogContent({
   return (
     <Dialog>
       <DialogTrigger asChild>{button}</DialogTrigger>
-      <UIDialogContent className={cn('max-w-fit min-w-96', contentClassName)}>
+      <UIDialogContent className={cn('max-w-[80vw] min-w-0', contentClassName)}>
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
-        <div className="w-fit overflow-auto" >
+        <div className="max-h-[70vh] max-w-full overflow-auto">
           {content}
         </div>
       </UIDialogContent>
