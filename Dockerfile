@@ -20,19 +20,22 @@ RUN pnpm install --prod --frozen-lockfile
 
 # Rebuild the source code only when needed
 FROM base AS builder
+
+# Install dependencies and build
+RUN pnpm install --frozen-lockfile
+
+COPY . /app
+
+RUN pnpm build
+
+# Production image, copy all the files and run next
+FROM base AS runner
+
 ENV GITHUB_SHA=${GITHUB_SHA}
 ENV GITHUB_REF=${GITHUB_REF}
 ENV NODE_ENV=production
 
-# Install dependencies and build
-RUN pnpm install --frozen-lockfile \
-  && pnpm build
-
-# Production image, copy all the files and run next
-FROM base AS runner
-ENV NODE_ENV=production
-
-COPY . /app
+# COPY . /app
 
 RUN addgroup --system --gid 1001 app && adduser --system --uid 1001 app
 

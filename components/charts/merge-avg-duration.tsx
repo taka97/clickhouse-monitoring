@@ -21,7 +21,7 @@ export async function ChartMergeAvgDuration({
     FROM merge(system, '^part_log')
     WHERE event_time >= (now() - INTERVAL ${lastHours} HOUR)
       AND event_type = 'MergeParts'
-      AND merge_reason = 'RegularMerge'
+      AND CAST(merge_reason AS Enum8('NotAMerge' = 1, 'RegularMerge' = 2, 'TTLDeleteMerge' = 3, 'TTLRecompressMerge' = 4)) = 'RegularMerge'
     GROUP BY 1
     ORDER BY 1 ASC
     WITH FILL TO ${nowOrToday(interval)} STEP ${fillStep(interval)}
