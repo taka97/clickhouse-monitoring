@@ -88,7 +88,7 @@ export const databaseDiskSpaceConfig: QueryConfig = {
     `,
   columns: ['database', 'readable_used_space', 'readable_data_compressed'],
   columnFormats: {
-    database: [ColumnFormat.Link, { href: '/disks/database/[database]' }],
+    database: [ColumnFormat.Link, { href: '/[ctx.hostId]/disks/database/[database]' }],
     readable_used_space: ColumnFormat.BackgroundBar,
     readable_data_compressed: ColumnFormat.BackgroundBar,
   },
